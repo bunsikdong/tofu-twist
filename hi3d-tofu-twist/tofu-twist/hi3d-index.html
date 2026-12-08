@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193734">
+<title>두부의 나선 타워 · TOFU TWIST</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./hi3d-style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body data-mode="loading">
+<main id="game">
+  <div id="viewport" aria-label="두부 나선 타워 3D 화면"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand"><span class="stamp" aria-hidden="true">✿</span><span>TOFU<span class="gold">.</span>TWIST<small>SPROUT ARCADE</small></span></div>
+    <div class="live"><i></i><span id="run-label">TOWER 01</span></div>
+    <button id="pause" class="utility" type="button" hidden aria-label="일시정지">Ⅱ <span>일시정지</span></button>
+  </header>
+  <div class="counter" id="hud" hidden>
+    <div><span>FLOOR <em>남은 층</em></span><strong id="floor">07</strong></div>
+    <div><span>★ SCORE <em>별 점수</em></span><strong id="score">000</strong></div>
+  </div>
+  <section id="intro" class="intro panel">
+    <div class="eyebrow"><span></span> THE SPIRAL DROP <b>01 / 07</b></div>
+    <h1>두부의<br><em>나선 타워</em><span>.</span></h1>
+    <p>타워를 돌려, 빈틈으로 쏙!<br>별을 모아 말랑하게 바닥까지.</p>
+    <button id="start" class="primary" type="button" disabled><span>타워 불러오는 중…</span><b aria-hidden="true">↓</b></button>
+    <button id="continue" class="text-button" type="button" hidden>저장된 도전 이어하기 ↗</button>
+    <ul class="legend" aria-label="게임 규칙"><li><i class="dot mint"></i>빈틈으로 하강</li><li><i class="dot amber"></i>별 +10점</li><li><i class="dot red"></i>빨강은 위험</li></ul>
+    <div id="load-error" role="alert" hidden></div>
+    <noscript>JavaScript를 켜야 게임을 실행할 수 있어요.</noscript>
+  </section>
+  <aside id="progress" class="progress" aria-label="타워 진행도" hidden><span>TOP</span><ol id="rungs"></ol><span>GOAL</span></aside>
+  <section id="overlay" class="overlay" hidden>
+    <div class="result panel" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="eyebrow"><span></span><b id="result-kicker">PAUSED</b></div>
+      <h2 id="result-title"></h2><p id="result-copy"></p>
+      <button class="primary" id="result-action" type="button"><span>다시 도전</span><b aria-hidden="true">↻</b></button>
+      <button class="text-button" id="home" type="button">시작 화면으로</button>
+    </div>
+  </section>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <footer class="bottom">
+    <div class="controls"><span class="keys"><kbd>←</kbd><kbd>→</kbd></span> 방향키 / A·D <span class="divider"></span> <span aria-hidden="true">↔</span> 마우스 드래그</div>
+    <div class="best">BEST <strong id="best">000</strong></div>
+  </footer>
+</main>
+<script>window.addEventListener('error',event=>{if(event.target?.tagName!=='SCRIPT'||document.body.dataset.mode!=='loading')return;document.getElementById('load-error').hidden=false;document.getElementById('load-error').textContent='게임 파일을 불러오지 못했어요. 이 페이지를 새로고침해 주세요.'},true);</script>
+<script type="module" src="./hi3d-game.js"></script>
+</body>
+</html>
